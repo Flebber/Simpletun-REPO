@@ -73,3 +73,4 @@ func PlayerSoundEffects(sigcheck : String):
 			print("sfx glide")
 	if sigcheck == "pudGlideStop" and isgliding == true:
 		AudioManager.endSfxCP("pudGlide")
+		isgliding = false
