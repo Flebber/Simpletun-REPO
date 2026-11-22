@@ -74,8 +74,8 @@ func attackStart(dir):
 	is_attacking = true
 	
 	# Place the hurtbox in the desired position
-	hurt_box.position = parent.position + (combatData.initialPos * dir)
-	
+	#hurt_box.position = parent.position + (combatData.initialPos * dir)
+	hurt_box.position = parent.position + ((combatData.initialPos * dir) + (owner_entity.velocity * 0.2))
 
 	# Wait 2 phys frames cus 1 doesnt work for some reason
 	await get_tree().physics_frame

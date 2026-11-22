@@ -32,6 +32,10 @@ func playSfxCP(sfx):
 	audio_instance.name = str(sfx)
 	audio_instance.stream = sound
 	audio_instance.play()
+	
+	# Check is instance is playing desired sfx
+	# If no:  play clip in loop
+	# else: stop trying to play it 
 
 func endSFX(instance):
 	print(instance, " is leaving now")
