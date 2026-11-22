@@ -22,6 +22,7 @@ class_name Player extends CharacterBody2D
 
 @warning_ignore("unused_signal")
 signal playerSFXsignal(sigcheck : String)
+var isgliding : bool
 
 #endregion
 
@@ -66,8 +67,9 @@ func PlayerSoundEffects(sigcheck : String):
 	if sigcheck == "pudJump":
 		AudioManager.playSfxOS("pudJump")
 	
-	#if sigcheck == "pudGlide":
-			#AudioManager.playSfxCP("pudGlide")
-			#print("sfx glide")
-			#if sigcheck == "pudGlideStop":
-				#print("stop glide sound")
+	if sigcheck == "pudGlide" and isgliding != true:
+			AudioManager.playSfxCP("pudGlide")
+			isgliding = true
+			print("sfx glide")
+	if sigcheck == "pudGlideStop" and isgliding == true:
+		AudioManager.endSfxCP("pudGlide")
