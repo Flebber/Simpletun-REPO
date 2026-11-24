@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dmreaawblghip"]
 
-[ext_resource type="Texture2D" uid="uid://ch3otg2fuhhof" path="res://assets/sprites/Secret/smile laptop.png" id="1_qhnhh"]
 [ext_resource type="PackedScene" uid="uid://5g65yqacdjxy" path="res://Scenes/UI/Buttons/continue_button.tscn" id="2_ilvgm"]
 [ext_resource type="PackedScene" uid="uid://ctcbvbdtdegn7" path="res://Scenes/UI/Buttons/Retry_Button.tscn" id="2_qhnhh"]
+[ext_resource type="Texture2D" uid="uid://dd0dokrn038wh" path="res://assets/sprites/Secret/bardmeep.png" id="2_rrw7g"]
 [ext_resource type="PackedScene" uid="uid://co3q7wfe0qlkf" path="res://Scenes/UI/Buttons/menu_button.tscn" id="4_3al1a"]
 [ext_resource type="PackedScene" uid="uid://degcs2rpitsg4" path="res://Scenes/UI/Menus/ninepatchpanel.tscn" id="5_ilvgm"]
 
@@ -28,9 +28,10 @@ offset_right = 20.0
 offset_bottom = 31.68
 
 [node name="YouFinished" type="Sprite2D" parent="NinePatchPanel/CenterContainer" unique_id=1343365249]
-position = Vector2(19.88422, 8.309545)
-scale = Vector2(0.03790806, 0.026794929)
-texture = ExtResource("1_qhnhh")
+position = Vector2(29.82633, 9.694468)
+rotation = 5.9602995
+scale = Vector2(0.02012867, 0.018032273)
+texture = ExtResource("2_rrw7g")
 
 [node name="ContinueButton" parent="NinePatchPanel" unique_id=378165264 instance=ExtResource("2_ilvgm")]
 layout_mode = 1

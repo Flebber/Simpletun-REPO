@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://depjp563f6b8j"]
 
-[ext_resource type="Texture2D" uid="uid://ch3otg2fuhhof" path="res://assets/sprites/Secret/smile laptop.png" id="1_6p742"]
+[ext_resource type="Texture2D" uid="uid://c6dovqppxio7o" path="res://assets/sprites/Secret/pinkbardmeep.png" id="2_rugue"]
 [ext_resource type="PackedScene" uid="uid://co3q7wfe0qlkf" path="res://Scenes/UI/Buttons/menu_button.tscn" id="4_e51c8"]
 [ext_resource type="PackedScene" uid="uid://degcs2rpitsg4" path="res://Scenes/UI/Menus/ninepatchpanel.tscn" id="4_rugue"]
 [ext_resource type="PackedScene" uid="uid://ctcbvbdtdegn7" path="res://Scenes/UI/Buttons/Retry_Button.tscn" id="5_5jpa3"]
@@ -15,9 +15,10 @@ offset_bottom = -436.0
 scale = Vector2(22.53043, 23.10596)
 
 [node name="YouDied" type="Sprite2D" parent="NinePatchPanel" unique_id=1466487806]
-position = Vector2(19.88422, 11.079392)
-scale = Vector2(0.04438442, 0.043278877)
-texture = ExtResource("1_6p742")
+position = Vector2(24.145124, 12.464314)
+rotation = -5.1557026
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("2_rugue")
 
 [node name="RetryButton" parent="NinePatchPanel" unique_id=1685330574 instance=ExtResource("5_5jpa3")]
 layout_mode = 1

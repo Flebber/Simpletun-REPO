@@ -4,7 +4,7 @@ extends ItemList
 var level_dict : Dictionary = {}
 
 
-const SMILE_LAPTOP : Texture2D = preload("uid://ch3otg2fuhhof")
+const SMILE_LAPTOP : Texture2D = preload("uid://cb574djqrhlng")
 
 func _ready() -> void:
 	# Assign the level dictionary in SceneManagerNode to the local empty dictionary
