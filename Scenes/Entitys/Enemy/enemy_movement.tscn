@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bt86824fgd5pk"]
+
+[ext_resource type="Script" uid="uid://bm4mp3tc8x5s5" path="res://Scenes/Entitys/Enemy/entity_movement.gd" id="1_s3xbo"]
+
+[node name="EntityMovement" type="Node" unique_id=179364276]
+script = ExtResource("1_s3xbo")

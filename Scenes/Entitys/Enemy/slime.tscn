@@ -3,16 +3,18 @@
 [ext_resource type="Script" uid="uid://dqtv8yu5oyr8e" path="res://Scripts/Enemys/Slime/slime.gd" id="1_l8f66"]
 [ext_resource type="Script" uid="uid://dov27h2jhaq5u" path="res://Scripts/Base Systems/collide_check.gd" id="1_oh5f8"]
 [ext_resource type="Script" uid="uid://dgwhbks1vjgk6" path="res://Scripts/Base Systems/health.gd" id="2_sgn5k"]
-[ext_resource type="Texture2D" uid="uid://b6r32xxltl1aq" path="res://icon.svg" id="3_sgn5k"]
+[ext_resource type="Texture2D" uid="uid://dmygkwh6b06x4" path="res://assets/sprites/entitys/enemys/slime/slime_spritesheet.png" id="4_l8f66"]
+[ext_resource type="PackedScene" uid="uid://dgd7wovfgiqof" path="res://Scenes/Combat/AttackComponent.tscn" id="5_evkfg"]
+[ext_resource type="PackedScene" uid="uid://7oe7n285vs01" path="res://Scenes/Entitys/Enemy/enemy_anims.tscn" id="5_o3cfo"]
+[ext_resource type="PackedScene" uid="uid://bt86824fgd5pk" path="res://Scenes/Entitys/Enemy/enemy_movement.tscn" id="7_cwoxe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sgn5k"]
 
-[node name="Slime" type="Area2D" unique_id=2050302146 node_paths=PackedStringArray("collision_check", "health", "sprite_2d", "animation_player")]
+[node name="Slime" type="Area2D" unique_id=2050302146 node_paths=PackedStringArray("collision_check", "health", "sprite_2d")]
 script = ExtResource("1_l8f66")
 collision_check = NodePath("CollisionCheck")
 health = NodePath("Health")
 sprite_2d = NodePath("Sprite2D")
-animation_player = NodePath("AnimationPlayer")
 
 [node name="CollisionCheck" type="Node" parent="." unique_id=1887892087]
 script = ExtResource("1_oh5f8")
@@ -29,8 +31,15 @@ display_health = true
 metadata/_custom_type_script = "uid://dgwhbks1vjgk6"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=597939092]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("3_sgn5k")
+scale = Vector2(2.06, 2.06)
+texture = ExtResource("4_l8f66")
+hframes = 9
+vframes = 3
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2032162926]
-root_node = NodePath("")
+[node name="EnemyAnims" parent="." unique_id=2107024476 instance=ExtResource("5_o3cfo")]
+
+[node name="AttackComponent" parent="." unique_id=995293195 node_paths=PackedStringArray("owner_entity") instance=ExtResource("5_evkfg")]
+owner_entity = NodePath("..")
+owner_name = "slime"
+
+[node name="EnemyMovement" parent="." unique_id=179364276 instance=ExtResource("7_cwoxe")]

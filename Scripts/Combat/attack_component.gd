@@ -8,7 +8,7 @@ class_name AttackComponent
 @export var combat_damage: CombatDamage
 @export var attack_effect: AttackEffect
 
-@export var animation_player: AnimationPlayer
+
 @export var collision_shape_2d: CollisionShape2D
 @export var hurt_box: Area2D
 
@@ -26,32 +26,13 @@ var atkdir : Vector2
 signal attackGo(dir : Vector2)	# Signal which will emit when the parent wants to attack, takes the direction of the attack as a Vector2
 signal atkEffectGo(pos : Vector2, dir : Vector2)
 
-# Parent sends signal to atk, determines direction of attack, plays animation, checks if there is a area colliding, deals damage 
-# This will be fully modular, Not primarily input managed, Just signals
 
 # Setup Components and Parent gets assigned 
 func setup():
 	
 	parent = get_parent()
-	
-	var components : Array = [
-		owner_entity,
-		owner_name,
-		colllision_check,
-		combat_damage,
-		attack_effect,
-		animation_player,
-		collision_shape_2d,
-		hurt_box,
-		combatData,
-		atkEffectData
-	]
-	#for i in components:
-		#if i == null:
-			#print(i, " is null for ", owner_entity)
-		#else:
-			#print(i, " is not nulls for", owner_entity)
-			
+
+
 	colllision_check.setup() 
 	combat_damage.setup()
 	attack_effect.setup()

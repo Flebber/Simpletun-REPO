@@ -7,8 +7,10 @@ var parent : Node
 @onready var health_barScene : PackedScene = load("uid://jvllxpq4k6dd")
 var health_bar : HealthBar
 
-#Signal for health setter changing
+# Signal for health setter changing
 signal healthChanged(currenthp : float, maxhp : float)
+
+# SFX hurt signal
 signal healthHurt(sigcheck : String)
 
 # Modular Max Health Variable
