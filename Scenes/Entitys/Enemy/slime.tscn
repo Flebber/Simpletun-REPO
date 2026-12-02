@@ -10,11 +10,14 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sgn5k"]
 
-[node name="Slime" type="Area2D" unique_id=2050302146 node_paths=PackedStringArray("collision_check", "health", "sprite_2d")]
+[node name="Slime" type="Area2D" unique_id=2050302146 node_paths=PackedStringArray("collision_check", "health", "sprite_2d", "entity_anims", "attack_component", "enemy_movement")]
 script = ExtResource("1_l8f66")
 collision_check = NodePath("CollisionCheck")
 health = NodePath("Health")
 sprite_2d = NodePath("Sprite2D")
+entity_anims = NodePath("EntityAnims")
+attack_component = NodePath("AttackComponent")
+enemy_movement = NodePath("EnemyMovement")
 
 [node name="CollisionCheck" type="Node" parent="." unique_id=1887892087]
 script = ExtResource("1_oh5f8")
@@ -36,7 +39,7 @@ texture = ExtResource("4_l8f66")
 hframes = 9
 vframes = 3
 
-[node name="EnemyAnims" parent="." unique_id=2107024476 instance=ExtResource("5_o3cfo")]
+[node name="EntityAnims" parent="." unique_id=2107024476 instance=ExtResource("5_o3cfo")]
 
 [node name="AttackComponent" parent="." unique_id=995293195 node_paths=PackedStringArray("owner_entity") instance=ExtResource("5_evkfg")]
 owner_entity = NodePath("..")

@@ -3,9 +3,16 @@ extends Area2D
 @export var collision_check: CollisionCheck
 @export var health: Health
 @export var sprite_2d: Sprite2D
-@export var animation_player: AnimationPlayer
+@export var entity_anims: EntityAnims
+@export var attack_component: AttackComponent
+@export var enemy_movement: EntityMovement
 
 
 func _ready() -> void:
 	collision_check.setup()
 	health.setup()
+	entity_anims.setup()
+
+	entity_anims.health = health
+	entity_anims.attack_component = attack_component 
+	entity_anims.enemy_movement = enemy_movement

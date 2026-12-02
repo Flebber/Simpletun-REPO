@@ -21,13 +21,13 @@ position = Vector2(261, -15)
 
 [node name="Slime" parent="." unique_id=1593448654 instance=ExtResource("4_smuj1")]
 z_index = -1
-position = Vector2(363, -25)
+position = Vector2(363.00003, -18)
 scale = Vector2(0.6214126, 0.62653446)
 
 [node name="YellowSlime" parent="." unique_id=2050302146 instance=ExtResource("4_smuj1")]
 modulate = Color(0.8581884, 0.8581885, 0, 1)
 z_index = -1
-position = Vector2(382, -15.000004)
+position = Vector2(444, -48.999996)
 scale = Vector2(0.48594114, 0.43205586)
 
 [node name="Celeste" parent="." unique_id=1241871915 instance=ExtResource("5_5iseo")]

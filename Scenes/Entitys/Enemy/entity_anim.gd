@@ -1,4 +1,5 @@
 extends AnimationPlayer
+class_name EntityAnims
 
 # Component Variables (Parent Assigns Them or @export )#
 var parent : Area2D
@@ -11,6 +12,8 @@ var enemy_movement : EntityMovement
 var attacking : bool
 var owner_name : String
 
+@export var directional_movement : bool
+@export var directional_combat : bool
 
 # Failsafes and Signal Connects
 func setup():
@@ -27,8 +30,8 @@ func setup():
 
 func _process(_delta: float) -> void:
 	# Death Flag
-	#if entity.is_dead:
-		#return
+	if parent.is_dead:
+		return
 	if attacking:
 		return
 	
@@ -36,27 +39,30 @@ func _process(_delta: float) -> void:
 
 # Walk, Idle, Jump, Glide Animations
 func movement_animation():
+	if directional_movement == false:
+		if enemy_movement.is_moving:
+				current_animation = "%s/move" % owner_name
 
 #region Directional Movement
-	var xdir = enemy_movement.dir.x
-	
-	# Walk Left
-	if current_animation != "entity/jump":
-		if xdir == -1:
-			current_animation = "entity/walk_left"
-				
-		# Walk Right
-		elif xdir == 1:
-			current_animation = "entity/walk_right"
-
-		# Idle Animation
-		elif current_animation != "entity/jump":
-			current_animation = "entity/idle"
-
-	# Jump Animation
-	if enemy_movement.jumped:
-		current_animation = "entity/jump"
-		parent.entitySFXsignal.emit("pudJump")
+	#var xdir = enemy_movement.dir.x
+	#
+	## Walk Left
+	#if current_animation != "entity/jump":
+		#if xdir == -1:
+			#current_animation = "entity/walk_left"
+				#
+		## Walk Right
+		#elif xdir == 1:
+			#current_animation = "entity/walk_right"
+#
+		## Idle Animation
+		#elif current_animation != "entity/jump":
+			#current_animation = "entity/idle"
+#
+	## Jump Animation
+	#if enemy_movement.jumped:
+		#current_animation = "entity/jump"
+		#parent.entitySFXsignal.emit("pudJump")
 #endregion
 
 
