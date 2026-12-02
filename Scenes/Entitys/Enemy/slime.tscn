@@ -40,6 +40,7 @@ hframes = 9
 vframes = 3
 
 [node name="EntityAnims" parent="." unique_id=2107024476 instance=ExtResource("5_o3cfo")]
+autoplay = &"Slime/move"
 
 [node name="AttackComponent" parent="." unique_id=995293195 node_paths=PackedStringArray("owner_entity") instance=ExtResource("5_evkfg")]
 owner_entity = NodePath("..")

@@ -7,6 +7,7 @@ extends Area2D
 @export var attack_component: AttackComponent
 @export var enemy_movement: EntityMovement
 
+var is_dead : bool
 
 func _ready() -> void:
 	collision_check.setup()
