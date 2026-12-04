@@ -13,7 +13,10 @@ func _ready() -> void:
 	collision_check.setup()
 	health.setup()
 	entity_anims.setup()
-
+	enemy_movement.setup()
+	
 	entity_anims.health = health
 	entity_anims.attack_component = attack_component 
 	entity_anims.enemy_movement = enemy_movement
+
+	
