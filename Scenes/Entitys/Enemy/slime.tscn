@@ -47,3 +47,4 @@ owner_entity = NodePath("..")
 owner_name = "slime"
 
 [node name="EnemyMovement" parent="." unique_id=179364276 instance=ExtResource("7_cwoxe")]
+speed = 1.0

@@ -1,20 +1,22 @@
 [gd_scene format=3 uid="uid://bt86824fgd5pk"]
 
 [ext_resource type="Script" uid="uid://bm4mp3tc8x5s5" path="res://Scenes/Entitys/Enemy/entity_movement.gd" id="1_s3xbo"]
+[ext_resource type="Texture2D" uid="uid://bl0acjssfcqr2" path="res://assets/sprites/UI/Nodes/Button/buttonPressed.png" id="2_36top"]
 
 [sub_resource type="Curve2D" id="Curve2D_s3xbo"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1148.7458, -139)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0)
 }
-point_count = 2
+point_count = 1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s3xbo"]
 
-[node name="EntityMovement" type="Node" unique_id=179364276 node_paths=PackedStringArray("path", "path_follow", "detect_range")]
+[node name="EntityMovement" type="Node" unique_id=179364276 node_paths=PackedStringArray("path", "path_follow", "detect_range", "tester")]
 script = ExtResource("1_s3xbo")
 path = NodePath("Path2D")
 path_follow = NodePath("Path2D/PathFollow2D")
 detect_range = NodePath("Range")
+tester = NodePath("tester")
 
 [node name="Path2D" type="Path2D" parent="." unique_id=381891203]
 position = Vector2(-4, -53)
@@ -22,7 +24,7 @@ scale = Vector2(1.2291666, 1)
 curve = SubResource("Curve2D_s3xbo")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=2116836494]
-rotation = -0.12041612
+rotation = -0.12088298
 loop = false
 
 [node name="Range" type="Area2D" parent="." unique_id=1428074278]
@@ -30,3 +32,7 @@ loop = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Range" unique_id=543042221]
 scale = Vector2(15.485, 15.485)
 shape = SubResource("CircleShape2D_s3xbo")
+
+[node name="tester" type="Sprite2D" parent="." unique_id=1748117031]
+scale = Vector2(6.088355, 9.052021)
+texture = ExtResource("2_36top")

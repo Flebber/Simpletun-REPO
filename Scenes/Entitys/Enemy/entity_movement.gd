@@ -5,6 +5,8 @@ class_name EntityMovement
 @export var path_follow : PathFollow2D
 @export var detect_range: Area2D
 
+@export var speed : float
+@export var tester: Sprite2D
 
 var is_moving : bool
 var is_attacking : bool
@@ -17,15 +19,22 @@ func setup():
 	parent = get_parent()
 	detect_range.body_entered.connect(range_detected)
 	detect_range.body_exited.connect(range_unable)
-
+	
+	
 
 func _process(delta: float) -> void:
 	detect_range.position = parent.position
 	
+	if in_range == true:
+		path.curve.set_point_position(1, GameManager.playerScene.position)
+		tester.position = path.curve.get_point_position(1)
+		#velocity.x = xdir * speed
+	
 func range_detected(body):
 	if body is Player:
-		print(body, " in range")
+		in_range = true
+		path.curve.add_point(GameManager.playerScene.position)
 
 func range_unable(body):
 	if body is Player:
-		print(body, " is out of range")
+		in_range = false
