@@ -2,30 +2,10 @@
 
 [ext_resource type="TileSet" uid="uid://8xnkj64fgjxh" path="res://Scenes/Levels/tiles/tilesets/grass_tileset.tres" id="1_2ytpj"]
 [ext_resource type="PackedScene" uid="uid://bxjadeioh7ry4" path="res://Scenes/Characters/player.tscn" id="2_db73o"]
-[ext_resource type="Texture2D" uid="uid://b2qdw57212jeu" path="res://assets/references/sonic.png" id="3_npfmg"]
-[ext_resource type="Script" uid="uid://c1b44xeg324dx" path="res://Scripts/LevelScripts/Secrets/baba_ee.gd" id="4_k8g1k"]
 
 [node name="Main" type="Node" unique_id=846885988]
 
 [node name="Test Level" type="Node2D" parent="." unique_id=1181596774]
-
-[node name="TextEdit" type="TextEdit" parent="Test Level" unique_id=1032231449]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(100.495, 45.07)
-offset_left = 186.0
-offset_top = 219.0
-offset_right = 286.495
-offset_bottom = 264.07
-theme_override_font_sizes/font_size = 16
-placeholder_text = "Placeholder
-"
-script = ExtResource("4_k8g1k")
-
-[node name="SecretSprite" type="Sprite2D" parent="Test Level" unique_id=1259703774]
-unique_name_in_owner = true
-position = Vector2(153, 123.00003)
-scale = Vector2(0.33344817, 0.33651668)
-texture = ExtResource("3_npfmg")
 
 [node name="TileMap" type="TileMapLayer" parent="Test Level" unique_id=267670081]
 position = Vector2(32, 294)

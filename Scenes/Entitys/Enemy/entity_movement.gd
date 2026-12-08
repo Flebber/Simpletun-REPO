@@ -4,7 +4,7 @@ class_name EntityMovement
 @export var path : Path2D
 @export var path_follow : PathFollow2D
 @export var detect_range: Area2D
-@export var range_collision_check: CollisionCheck
+
 
 var is_moving : bool
 var is_attacking : bool
@@ -15,10 +15,17 @@ var player : Player
 
 func setup():
 	parent = get_parent()
-	range_collision_check.collided.connect(range_detected)
+	detect_range.body_entered.connect(range_detected)
+	detect_range.body_exited.connect(range_unable)
+
 
 func _process(delta: float) -> void:
 	detect_range.position = parent.position
 	
 func range_detected(body):
-	print(body, " in range")
+	if body is Player:
+		print(body, " in range")
+
+func range_unable(body):
+	if body is Player:
+		print(body, " is out of range")
