@@ -22,7 +22,6 @@ func pickupActivate(body):
 	var pickupName = pickupData.pickup_name
 	
 	if body == GameManager.playerScene:
-		print(GameManager.playerScene, " Collided With ", parent, "PickupDataName: ", pickupData.pickup_name)
 		parentPickupName.emit(pickupName)
 		
 		await get_tree().process_frame 

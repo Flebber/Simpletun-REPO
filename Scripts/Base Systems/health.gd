@@ -64,7 +64,6 @@ func die_check():
 	if parent is Player:
 		GameManager.player_dead.emit()
 	else: 
-		print(parent, " is dead")
 		parent.queue_free()
 
 # Reset health.is_dead for player {connected to GameManager.player_respawn and GameManager.level_cancelled}

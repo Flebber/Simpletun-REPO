@@ -16,7 +16,7 @@ func setup():
 	parent = get_parent()
 	combatData = parent.combatData
 
-	print("combatdmg test: ", combatData.test_int)
+	
 
 func damage_targets(victims : Array):
 	# Assign the valid targets array the Attack Component made

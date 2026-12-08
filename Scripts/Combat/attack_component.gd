@@ -42,7 +42,7 @@ func setup():
 	
 
 	attack_effect.effect.sprite_frames = atkEffectData.effectSpriteSheet
-	print(owner_entity, " is the owner entity")
+
 	
 	attackGo.connect(attackStart)
 

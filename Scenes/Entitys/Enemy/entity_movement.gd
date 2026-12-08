@@ -20,5 +20,5 @@ func setup():
 func _process(delta: float) -> void:
 	detect_range.position = parent.position
 	
-func range_detected():
-	print(" in range")
+func range_detected(body):
+	print(body, " in range")

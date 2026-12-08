@@ -39,6 +39,5 @@ func spawn_player(scene):
 
 # Spawn player at spawn_point
 		GameManager.playerScene.global_position = global_position 
-		print("Spawned at default pos: ", point)
 		GameManager.can_player_move = true
 		GameManager.is_player_dead = false

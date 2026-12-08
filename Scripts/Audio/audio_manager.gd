@@ -42,12 +42,10 @@ func playSfxCP(sfx):
 	# else: stop trying to play it 
 
 func endSFX(instance):
-	print(instance, " is leaving now")
 	instance.queue_free()
 	
 func endSfxCP(clipname):
 	var clip = get_node_or_null(str(clipname))
-	print(clip)
 	
 	if is_instance_valid(clip):
 		clip.queue_free()

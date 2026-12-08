@@ -27,4 +27,3 @@ func _on_item_clicked(index, _at_position: Vector2, _mouse_button_index: int) ->
 	SceneManagerNode.current_index = index
 	# Loads the PackedScene assigned to the specified key in the SceneManagerNode singleton
 	SceneManagerNode.scene_select(level_dict[key])
-	print(key)

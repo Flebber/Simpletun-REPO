@@ -13,9 +13,3 @@ func _ready() -> void:
 	
 	collision_check.setup()
 	pickup_component.setup()
-	#pickup_component.parentPickupName.connect(iscoin)
-#
-#func iscoin(pickupName : String):
-	#if pickupName == "coin":
-		#InventoryManager.coin_count += 1
-		#print("CoinCount: ", InventoryManager.coin_count)

@@ -45,6 +45,6 @@ func play_atk_effect(pos : Vector2, dir : Vector2):
 
 
 func end_atk_effect(VFX : AnimatedSprite2D):
-	print(str(effectName, "_end_effect is playing now"))
+	
 	var tween = create_tween()
 	tween.tween_property(VFX, "modulate:a", 0.0, 0.1)

@@ -48,12 +48,11 @@ _data = {
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_plkug"]
 
-[node name="AttackComponent" type="Node" unique_id=995293195 node_paths=PackedStringArray("colllision_check", "combat_damage", "attack_effect", "animation_player", "collision_shape_2d", "hurt_box")]
+[node name="AttackComponent" type="Node" unique_id=995293195 node_paths=PackedStringArray("colllision_check", "combat_damage", "attack_effect", "collision_shape_2d", "hurt_box")]
 script = ExtResource("1_is7rk")
 colllision_check = NodePath("HurtBox/CollisionCheck")
 combat_damage = NodePath("CombatDamage")
 attack_effect = NodePath("AttackEffect")
-animation_player = NodePath("AnimationPlayer")
 collision_shape_2d = NodePath("HurtBox/CollisionShape2D")
 hurt_box = NodePath("HurtBox")
 

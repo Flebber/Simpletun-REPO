@@ -21,6 +21,7 @@ func setup() -> void:
 func collision_detect(body : Node):
 	if body is Area2D or body is CharacterBody2D:
 		collided.emit(body)
+		
 
 func body_exit(body: Node):
 	if body is Area2D or body is CharacterBody2D:

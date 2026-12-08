@@ -26,7 +26,6 @@ func setup():
 # If Player is near Display Interact Prompt and Allow Interact to be pressed {Connected to collision_check.collided}
 func interact_available(_body):
 	interactable = true
-	print("Interact is Available")
 	create_prompt()
 
 
@@ -36,14 +35,12 @@ func _input(event: InputEvent) -> void:
 		return
 	
 	if event.is_action_pressed("interact"):
-		print("interacted")
 		interact_pressed.emit()
 
 
 # If Body exited the parent
 func interact_disable(_body):
 	interactable = false
-	print("Interact is not Available")
 	
 	if prompt_instance:
 		prompt_instance.queue_free()

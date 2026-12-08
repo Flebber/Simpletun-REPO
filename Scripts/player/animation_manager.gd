@@ -84,10 +84,8 @@ func combat_animation(dir : Vector2):
 	var animation_name : String
 	
 	if dir.x > 0:
-		print("Player/atk_%s_right" % atkSubType)
 		animation_name = "Player/atk_%s_right" % atkSubType
 	elif dir.x < 0:
-		print("Player/atk_%s_left" % atkSubType)
 		animation_name = "Player/atk_%s_left" % atkSubType
 	else:
 		attacking = false
