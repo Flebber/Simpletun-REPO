@@ -8,6 +8,8 @@ class_name EntityMovement
 @export var speed : float
 @export var tester: Sprite2D
 
+var homePos : Vector2
+
 var is_moving : bool
 var is_attacking : bool
 var in_range : bool
@@ -20,7 +22,8 @@ func setup():
 	detect_range.body_entered.connect(range_detected)
 	detect_range.body_exited.connect(range_unable)
 	
-	
+	homePos = parent.position
+	print(homePos)
 
 func _process(delta: float) -> void:
 	detect_range.position = parent.position
@@ -28,8 +31,10 @@ func _process(delta: float) -> void:
 	if in_range == true:
 		path.curve.set_point_position(1, GameManager.playerScene.position)
 		tester.position = path.curve.get_point_position(1)
+		print(path.curve.get_point_position(1))
+
 		#velocity.x = xdir * speed
-	
+
 func range_detected(body):
 	if body is Player:
 		in_range = true
@@ -38,3 +43,4 @@ func range_detected(body):
 func range_unable(body):
 	if body is Player:
 		in_range = false
+		path.curve.set_point_position(1, homePos)

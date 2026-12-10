@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bt86824fgd5pk"]
 
 [ext_resource type="Script" uid="uid://bm4mp3tc8x5s5" path="res://Scenes/Entitys/Enemy/entity_movement.gd" id="1_s3xbo"]
-[ext_resource type="Texture2D" uid="uid://bl0acjssfcqr2" path="res://assets/sprites/UI/Nodes/Button/buttonPressed.png" id="2_36top"]
 
 [sub_resource type="Curve2D" id="Curve2D_s3xbo"]
 _data = {
@@ -35,4 +34,5 @@ shape = SubResource("CircleShape2D_s3xbo")
 
 [node name="tester" type="Sprite2D" parent="." unique_id=1748117031]
 scale = Vector2(6.088355, 9.052021)
-texture = ExtResource("2_36top")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=684230130]
