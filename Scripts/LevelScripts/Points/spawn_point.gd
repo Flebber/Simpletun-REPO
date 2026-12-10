@@ -15,6 +15,7 @@ func _ready() -> void:
 	point_manager.collision_check = collision_check
 	point_manager.point = point
 	point_manager.point_anim_player = point_anim_player
+	collision_check.parent = self
 	
 	point_manager.setup()
 	collision_check.setup()

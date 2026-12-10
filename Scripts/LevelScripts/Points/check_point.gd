@@ -23,6 +23,7 @@ func _ready() -> void:
 	point_animation_manager.point = point
 	point_animation_manager.animation_player = point_anim_player
 	point_animation_manager.point_manager = point_manager
+	collision_check.parent = self
 	
 	point_animation_manager.point_name = "CheckPoint"
 	

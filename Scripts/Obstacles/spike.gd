@@ -6,6 +6,7 @@ extends Area2D
 
 # Components' Setup()
 func _ready() -> void:
+	collision_check.parent = self
 	
 	collision_check.setup()
 	damage.setup()

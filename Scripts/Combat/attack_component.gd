@@ -32,16 +32,18 @@ func setup():
 	
 	parent = get_parent()
 
-
-	colllision_check.setup() 
-	combat_damage.setup()
-	attack_effect.setup()
-
+	
 	colllision_check.owner_entity = owner_entity
+	colllision_check.parent = hurt_box
 	combat_damage.amount = combatData.dmgAmount
 	
 
 	attack_effect.effect.sprite_frames = atkEffectData.effectSpriteSheet
+	
+	colllision_check.setup() 
+	combat_damage.setup()
+	attack_effect.setup()
+
 
 	
 	attackGo.connect(attackStart)

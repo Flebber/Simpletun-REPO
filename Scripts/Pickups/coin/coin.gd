@@ -14,6 +14,7 @@ class_name Coin
 func _ready() -> void:
 	pickup_component.collision_check = collision_check
 	pickupData = pickup_component.pickupData
+	collision_check.parent = self
 	
 	collision_check.setup()
 	pickup_component.setup()
