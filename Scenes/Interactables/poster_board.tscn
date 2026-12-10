@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://conbjeg2hneaa" path="res://Scenes/Interactables/poster_animation_manager.gd" id="6_4n3a6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_heacf"]
-size = Vector2(65, 81.5)
+size = Vector2(63.49, 81.5)
 
 [sub_resource type="Animation" id="Animation_rmmg2"]
 length = 0.001

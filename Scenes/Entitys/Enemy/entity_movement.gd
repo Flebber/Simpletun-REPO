@@ -14,7 +14,7 @@ var is_moving : bool
 var is_attacking : bool
 var in_range : bool
 
-var parent : Area2D
+var parent : CharacterBody2D
 var player : Player
 
 func setup():

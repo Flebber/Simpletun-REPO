@@ -8,6 +8,7 @@ extends Area2D
 @export var animation_manager: Node
 @export var spriteFrame: int
 
+
 func _ready() -> void:
 
 	interact_component.collision_check = collision_check
@@ -15,6 +16,7 @@ func _ready() -> void:
 	animation_manager.animation_player = animation_player
 	animation_manager.interact_component = interact_component
 	animation_manager.poster = poster
+	collision_check.parent = self
 
 
 	collision_check.setup()

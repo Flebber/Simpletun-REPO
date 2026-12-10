@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dousbscuqfnow"]
 
-[ext_resource type="Script" uid="uid://dqtv8yu5oyr8e" path="res://Scripts/Enemys/Slime/slime.gd" id="1_l8f66"]
+[ext_resource type="Script" uid="uid://byw4n77dr15g1" path="res://Scripts/Enemys/Slime/slimeCB.gd" id="1_jiyyi"]
 [ext_resource type="Script" uid="uid://dov27h2jhaq5u" path="res://Scripts/Base Systems/collide_check.gd" id="1_oh5f8"]
 [ext_resource type="Script" uid="uid://dgwhbks1vjgk6" path="res://Scripts/Base Systems/health.gd" id="2_sgn5k"]
 [ext_resource type="Texture2D" uid="uid://dmygkwh6b06x4" path="res://assets/sprites/entitys/enemys/slime/slime_spritesheet.png" id="4_l8f66"]
@@ -10,28 +10,35 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sgn5k"]
 
-[node name="Slime" type="Area2D" unique_id=2050302146 node_paths=PackedStringArray("collision_check", "health", "sprite_2d", "entity_anims", "attack_component", "enemy_movement")]
-script = ExtResource("1_l8f66")
-collision_check = NodePath("CollisionCheck")
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1464927424 node_paths=PackedStringArray("collision_check", "health", "sprite_2d", "entity_anims", "attack_component", "enemy_movement", "area2d")]
+script = ExtResource("1_jiyyi")
+collision_check = NodePath("Area2D/CollisionCheck")
 health = NodePath("Health")
 sprite_2d = NodePath("Sprite2D")
 entity_anims = NodePath("EntityAnims")
 attack_component = NodePath("AttackComponent")
 enemy_movement = NodePath("EnemyMovement")
+area2d = NodePath("Area2D")
 
-[node name="CollisionCheck" type="Node" parent="." unique_id=1887892087]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=904955181]
+scale = Vector2(3.391651, 3.2868667)
+shape = SubResource("RectangleShape2D_sgn5k")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1994772456]
+
+[node name="CollisionCheck" type="Node" parent="Area2D" unique_id=1887892087]
 script = ExtResource("1_oh5f8")
 metadata/_custom_type_script = "uid://dov27h2jhaq5u"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1605768168]
+scale = Vector2(3.391651, 3.2868667)
+shape = SubResource("RectangleShape2D_sgn5k")
 
 [node name="Health" type="Node" parent="." unique_id=1442018408]
 script = ExtResource("2_sgn5k")
 max_health = 15.0
 display_health = true
 metadata/_custom_type_script = "uid://dgwhbks1vjgk6"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=936903884]
-scale = Vector2(3.391651, 3.2868667)
-shape = SubResource("RectangleShape2D_sgn5k")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=597939092]
 scale = Vector2(2.06, 2.06)
@@ -40,10 +47,10 @@ hframes = 9
 vframes = 3
 
 [node name="EntityAnims" parent="." unique_id=2107024476 instance=ExtResource("5_o3cfo")]
+root_node = NodePath("")
 autoplay = &"Slime/move"
 
-[node name="AttackComponent" parent="." unique_id=995293195 node_paths=PackedStringArray("owner_entity") instance=ExtResource("5_evkfg")]
-owner_entity = NodePath("..")
+[node name="AttackComponent" parent="." unique_id=995293195 instance=ExtResource("5_evkfg")]
 owner_name = "slime"
 
 [node name="EnemyMovement" parent="." unique_id=179364276 instance=ExtResource("7_cwoxe")]

@@ -2,7 +2,7 @@ extends AnimationPlayer
 class_name EntityAnims
 
 # Component Variables (Parent Assigns Them or @export )#
-var parent : Area2D
+var parent : CharacterBody2D
 
 var health : Health
 var attack_component : AttackComponent
