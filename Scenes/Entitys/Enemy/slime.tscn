@@ -45,9 +45,9 @@ scale = Vector2(2.06, 2.06)
 texture = ExtResource("4_l8f66")
 hframes = 9
 vframes = 3
+frame = 17
 
 [node name="EntityAnims" parent="." unique_id=2107024476 instance=ExtResource("5_o3cfo")]
-root_node = NodePath("")
 autoplay = &"Slime/move"
 
 [node name="AttackComponent" parent="." unique_id=995293195 instance=ExtResource("5_evkfg")]
@@ -55,3 +55,4 @@ owner_name = "slime"
 
 [node name="EnemyMovement" parent="." unique_id=179364276 instance=ExtResource("7_cwoxe")]
 speed = 1.0
+gravity = 600.0

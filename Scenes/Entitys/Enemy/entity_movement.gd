@@ -6,6 +6,7 @@ class_name EntityMovement
 @export var detect_range: Area2D
 
 @export var speed : float
+@export var gravity : float
 @export var tester: Sprite2D
 
 var homePos : Vector2
@@ -32,8 +33,14 @@ func _process(delta: float) -> void:
 		path.curve.set_point_position(1, GameManager.playerScene.position)
 		tester.position = path.curve.get_point_position(1)
 		print(path.curve.get_point_position(1))
-
-		#velocity.x = xdir * speed
+	
+	# Horizontal Movement
+	#parent.velocity.x = xdir * speed 
+	parent.move_and_slide()
+	
+	# Apply Gravity
+	if not parent.is_on_floor():
+		parent.velocity.y += gravity * delta
 
 func range_detected(body):
 	if body is Player:
