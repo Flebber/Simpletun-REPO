@@ -9,7 +9,7 @@ class_name EntityMovement
 @export var speed : float
 @export var gravity : float
 @export var tester: Sprite2D
-#tween.tween_property(owner_entity, "position", path_follow.position, 4)
+
 
 var homePos : Vector2
 
@@ -21,6 +21,7 @@ var parent : CharacterBody2D
 var player : Player
 
 var xdir : int
+var velocity : Vector2
 
 func setup():
 	parent = get_parent()
@@ -38,8 +39,9 @@ func _process(delta: float) -> void:
 		path_follow.progress_ratio = 1
 		#owner_entity.position = path_follow.position
 		find_xdir(GameManager.playerScene.position)
+		velocity.x = xdir * speed
 		var tween = create_tween()
-		tween.tween_property(owner_entity, "position", path_follow.position, 4)
+		tween.tween_property(owner_entity, "position", velocity, 4)
 		print(path.curve.get_point_position(1))
 	
 	# Horizontal Movement
