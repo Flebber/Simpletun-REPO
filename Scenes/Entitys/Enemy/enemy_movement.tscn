@@ -4,9 +4,9 @@
 
 [sub_resource type="Curve2D" id="Curve2D_s3xbo"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 292.0678, -88)
 }
-point_count = 1
+point_count = 2
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s3xbo"]
 
@@ -15,7 +15,7 @@ script = ExtResource("1_s3xbo")
 path = NodePath("Path2D")
 path_follow = NodePath("Path2D/PathFollow2D")
 detect_range = NodePath("Range")
-tester = NodePath("tester")
+tester = NodePath("")
 
 [node name="Path2D" type="Path2D" parent="." unique_id=381891203]
 position = Vector2(-4, -53)
@@ -23,7 +23,7 @@ scale = Vector2(1.2291666, 1)
 curve = SubResource("Curve2D_s3xbo")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=2116836494]
-rotation = -0.12088298
+rotation = -0.29264894
 loop = false
 
 [node name="Range" type="Area2D" parent="." unique_id=1428074278]
@@ -31,8 +31,5 @@ loop = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Range" unique_id=543042221]
 scale = Vector2(15.485, 15.485)
 shape = SubResource("CircleShape2D_s3xbo")
-
-[node name="tester" type="Sprite2D" parent="." unique_id=1748117031]
-scale = Vector2(6.088355, 9.052021)
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=684230130]

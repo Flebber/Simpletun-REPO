@@ -1,6 +1,7 @@
 extends Node
 class_name EntityMovement
 
+@export var owner_entity : CharacterBody2D
 @export var path : Path2D
 @export var path_follow : PathFollow2D
 @export var detect_range: Area2D
@@ -16,6 +17,7 @@ var is_attacking : bool
 var in_range : bool
 
 var parent : CharacterBody2D
+
 var player : Player
 
 func setup():
@@ -31,7 +33,8 @@ func _process(delta: float) -> void:
 	
 	if in_range == true:
 		path.curve.set_point_position(1, GameManager.playerScene.position)
-		tester.position = path.curve.get_point_position(1)
+		path_follow.progress_ratio = 1
+		owner_entity.position = path_follow.position
 		print(path.curve.get_point_position(1))
 	
 	# Horizontal Movement
