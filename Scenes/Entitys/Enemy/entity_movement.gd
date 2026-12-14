@@ -18,8 +18,9 @@ var is_attacking : bool
 var in_range : bool
 
 var parent : CharacterBody2D
-
 var player : Player
+
+var xdir : int
 
 func setup():
 	parent = get_parent()
@@ -36,6 +37,7 @@ func _process(delta: float) -> void:
 		path.curve.set_point_position(1, GameManager.playerScene.position)
 		path_follow.progress_ratio = 1
 		#owner_entity.position = path_follow.position
+		find_xdir(GameManager.playerScene.position)
 		var tween = create_tween()
 		tween.tween_property(owner_entity, "position", path_follow.position, 4)
 		print(path.curve.get_point_position(1))
@@ -57,3 +59,9 @@ func range_unable(body):
 	if body is Player:
 		in_range = false
 		path.curve.set_point_position(1, homePos)
+
+func find_xdir(point : Vector2):
+	if point.x > owner_entity.position.x:
+		xdir = +1
+	if point.x < owner_entity.position.x:
+		xdir = -1
