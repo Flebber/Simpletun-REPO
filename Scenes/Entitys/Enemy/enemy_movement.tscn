@@ -4,18 +4,17 @@
 
 [sub_resource type="Curve2D" id="Curve2D_s3xbo"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 292.0678, -88)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0)
 }
-point_count = 2
+point_count = 1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s3xbo"]
 
-[node name="EntityMovement" type="Node" unique_id=179364276 node_paths=PackedStringArray("path", "path_follow", "detect_range", "tester")]
+[node name="EntityMovement" type="Node" unique_id=179364276 node_paths=PackedStringArray("path", "path_follow", "detect_range")]
 script = ExtResource("1_s3xbo")
 path = NodePath("Path2D")
 path_follow = NodePath("Path2D/PathFollow2D")
 detect_range = NodePath("Range")
-tester = NodePath("")
 
 [node name="Path2D" type="Path2D" parent="." unique_id=381891203]
 position = Vector2(-4, -53)

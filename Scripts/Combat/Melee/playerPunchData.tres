@@ -7,7 +7,7 @@
 script = ExtResource("2_0543w")
 atkSprite = ExtResource("1_64jjg")
 atkShape = 1
-initialPos = Vector2(30, 20)
+initialPos = Vector2(50, 20)
 dmgAmount = 20.0
 atkRateFPS = 24.0
 test_int = 3
