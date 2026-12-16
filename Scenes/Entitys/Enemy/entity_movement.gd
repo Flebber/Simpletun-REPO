@@ -3,7 +3,6 @@ class_name EntityMovement
 
 @export var owner_entity : CharacterBody2D
 @export var path : Path2D
-@export var path_follow : PathFollow2D
 @export var detect_range: Area2D
 
 @export var speed : float

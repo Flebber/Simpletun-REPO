@@ -3,7 +3,6 @@ class_name CombatData
 
 @export var atkType : ATK_TYPE
 @export var atkSubType : ATK_SUBTYPE
-@export var atkSprite : Texture
 @export var atkShape : ATK_SHAPE
 @export var initialPos : Vector2
 @export var dmgAmount : float = 0.0
@@ -20,7 +19,7 @@ enum ATK_TYPE {
 
 enum ATK_SUBTYPE {
 	slap,
-	punch
+	proximity
 }
 
 

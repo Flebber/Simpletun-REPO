@@ -7,8 +7,16 @@
 [ext_resource type="PackedScene" uid="uid://dgd7wovfgiqof" path="res://Scenes/Combat/AttackComponent.tscn" id="5_evkfg"]
 [ext_resource type="PackedScene" uid="uid://7oe7n285vs01" path="res://Scenes/Entitys/Enemy/enemy_anims.tscn" id="5_o3cfo"]
 [ext_resource type="PackedScene" uid="uid://bt86824fgd5pk" path="res://Scenes/Entitys/Enemy/enemy_movement.tscn" id="7_cwoxe"]
+[ext_resource type="Script" uid="uid://br1ukvlbvd2be" path="res://Scripts/Combat/CombatData.gd" id="7_jiyyi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sgn5k"]
+
+[sub_resource type="Resource" id="Resource_r8l11"]
+script = ExtResource("7_jiyyi")
+atkSubType = 1
+dmgAmount = 1.0
+atkRateFPS = 30.0
+metadata/_custom_type_script = "uid://br1ukvlbvd2be"
 
 [node name="Slime" type="CharacterBody2D" unique_id=1464927424 node_paths=PackedStringArray("collision_check", "health", "sprite_2d", "entity_anims", "attack_component", "enemy_movement", "area2d")]
 script = ExtResource("1_jiyyi")
@@ -53,6 +61,7 @@ autoplay = &"Slime/move"
 [node name="AttackComponent" parent="." unique_id=995293195 node_paths=PackedStringArray("owner_entity") instance=ExtResource("5_evkfg")]
 owner_entity = NodePath("..")
 owner_name = "slime"
+combatData = SubResource("Resource_r8l11")
 
 [node name="EnemyMovement" parent="." unique_id=179364276 node_paths=PackedStringArray("owner_entity") instance=ExtResource("7_cwoxe")]
 owner_entity = NodePath("..")
